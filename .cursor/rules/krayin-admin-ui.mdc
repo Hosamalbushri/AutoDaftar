@@ -1,0 +1,18 @@
+---
+description: Krayin Admin — use x-admin Blade components only; no bespoke page markup
+globs: packages/Webkul/Admin/**/*.blade.php
+alwaysApply: false
+---
+
+# Krayin Admin UI (Blade)
+
+When adding or editing **admin** views under `packages/Webkul/Admin/src/Resources/views/`:
+
+- **Use `<x-admin::...>` components only** for structure and UI: `layouts`, `form`, `form.control-group` (+ `label`, `control`, `error`), `breadcrumbs`, `datagrid`, `modal`, `drawer`, `tabs`, `table`, `flash-group` (via layout), `dropdown`, and other registered anonymous components in `AdminServiceProvider`.
+- **Do not** hand-build page chrome (custom header rows, ad-hoc flex toolbars) **when** an existing Krayin or Bagisto admin pattern is already implemented via `x-admin` in this repo. Prefer the same structure as a sibling settings page that already uses components.
+- **Do not** use raw `<form>`, `<input>`, `<select>`, `<textarea>`, or `<button>` for standard fields **if** `x-admin::form` / `x-admin::form.control-group.control` supports that `type` (text, select, checkbox, date, etc.).
+- **Buttons**: use `class="primary-button"`, `secondary-button`, `transparent-button` (and other **existing** admin button classes) on `<button>` or `<a>` as used in comparable views—**do not** invent new button Tailwind.
+- **If a needed `x-admin` piece is missing**: inspect **`bagisto-2.3/packages/Webkul/Admin/src/Resources/views/components/`** (or local Bagisto tree), **copy/adapt** into `packages/Webkul/Admin/.../components/`, register if needed, then use `<x-admin::...>` in the page.
+- **Exception**: raw markup is allowed only when **no** equivalent `x-admin` control exists yet (then add the component first, or use the minimal markup strictly required until the component exists).
+
+This rule **does not** require changing unrelated legacy admin pages in one pass; apply it to **all new work** and when **touching** a file for other reasons.

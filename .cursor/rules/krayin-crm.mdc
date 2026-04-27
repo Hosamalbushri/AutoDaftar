@@ -1,0 +1,19 @@
+---
+description: Krayin CRM package conventions — extend existing packages, match admin/domain patterns
+alwaysApply: true
+---
+
+# Krayin CRM — project rules
+
+When working in this repository (`krayin/laravel-crm`, `packages/Webkul/*`):
+
+- **Prefer extending an existing Krayin package** over inventing a new architecture or parallel folder layout.
+- **Reuse existing namespaces and coding style** from the surrounding files (imports, repository base class, Concord contracts/proxies, etc.).
+- **Match translation structure** already used in the relevant package (e.g. `admin::` keys under `Admin/src/Resources/lang`, same nesting as sibling features).
+- **Match controller method naming** used in existing Krayin admin modules (`Webkul\Admin\Http\Controllers\...`).
+- **Match route grouping and middleware** from existing admin modules (`packages/Webkul/Admin/src/Routes/Admin/`, same middleware stack and `admin.*` route naming as comparable features).
+- **When uncertain**, open a similar existing module and **imitate it exactly** (folder names, provider split, Concord registration if applicable).
+- **Database entity**: deliver **migration + contract + model + model proxy + repository** together, and wire them the same way as sibling entities (no orphaned pieces).
+- **Never generate incomplete package code** (e.g. model without proxy/repository, domain entity without Concord module registration when the rest of the project does, admin UI without ACL/menu/routes if the feature is admin-facing like peers).
+
+Default split unless an existing exception applies (e.g. WebForm-style self-contained routes): **domain logic in `Webkul\{Package}`**, **HTTP routes, controllers, blades, datagrids in `Webkul\Admin`**.
